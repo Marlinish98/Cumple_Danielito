@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Cumple</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Menú inicial -->
+<div class="card" id="menuInicial">
+    <h1>🎮 Invitación a mi Cumple 🎮</h1>
+    <p>Estás invitado a jugar</p>
+    <button id="btnReproducir">Dale click para la aventura</button>
+</div>
+
+<!-- Contenedor del video -->
+<div id="videoContainer">
+    <!-- Video se creará dinámicamente -->
+    <button id="btnRegresar">Gracias!!!</button>
+</div>
+
+<script>
+const btnReproducir = document.getElementById('btnReproducir');
+const menu = document.getElementById('menuInicial');
+const videoContainer = document.getElementById('videoContainer');
+const btnRegresar = document.getElementById('btnRegresar');
+
+let miVideo; // variable para el video dinámico
+
+btnReproducir.addEventListener('click', () => {
+    // Ocultar menú y mostrar contenedor de video
+    menu.style.display = 'none';
+    videoContainer.style.display = 'flex';
+
+    // Crear video dinámicamente para asegurar reproducción
+    miVideo = document.createElement('video');
+    miVideo.id = 'miVideo';
+    miVideo.controls = true;
+    miVideo.poster = 'preview.jpg';
+    miVideo.style.width = '90%';
+    miVideo.style.height = '90%';
+    miVideo.style.objectFit = 'contain';
+    miVideo.style.border = '4px solid #3a3a3a';
+    miVideo.style.boxShadow = '8px 8px 0 #2a2a2a';
+
+    // Asignar la fuente
+    const source = document.createElement('source');
+    source.src = "Cumple Danielito Invitacion.mp4"; // tu video optimizado
+    source.type = "video/mp4";
+    miVideo.appendChild(source);
+
+    // Insertar video antes del botón de regresar
+    videoContainer.insertBefore(miVideo, btnRegresar);
+
+    // Reproducir
+    miVideo.play();
+});
+
+// Volver al menú
+btnRegresar.addEventListener('click', () => {
+    if(miVideo){
+        miVideo.pause();
+        miVideo.remove(); // elimina el video para que no quede negro ni se quede cargando
+        miVideo = null;
+    }
+    videoContainer.style.display = 'none';
+    menu.style.display = 'block';
+});
+</script>
+
+</body>
+</html>
